@@ -1,0 +1,1612 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Z Grills Multitasker 11002B - Meta 视频素材拉片</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+    :root {
+      --bg:#F3F6FB;
+      --ink:#102134;
+      --muted:#5b6b81;
+      --line:#d9e2eb;
+      --brand:#0E6DFF;
+      --brand2:#0AB39C;
+      --card:#fff;
+      --shadow:0 18px 40px rgba(13,34,66,.08);
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; color:var(--ink);
+      background:
+        linear-gradient(180deg, #f5f7fb 0%, #eef2f7 100%);
+      font-family:"Noto Sans SC", system-ui, sans-serif;
+    }
+    .wrap { max-width:1480px; margin:0 auto; padding:24px 20px 56px; }
+    .hero {
+      padding:28px; border:1px solid #d7dee8; border-radius:28px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(249,251,254,.98) 100%);
+      box-shadow:0 18px 34px rgba(15, 30, 52, .06);
+    }
+    .eyebrow {
+      display:inline-flex; padding:7px 12px; border-radius:999px;
+      background:#eaf1fb;
+      color:#29558c;
+      font-size:.78rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+    }
+    h1 {
+      margin:14px 0 0; font-size:clamp(1.8rem, 3.2vw, 3rem); line-height:1.08; letter-spacing:-.03em;
+      font-family:"Space Grotesk","Noto Sans SC",sans-serif;
+    }
+    .sub { margin:12px 0 0; color:var(--muted); font-size:1rem; line-height:1.65; max-width:72ch; }
+    .hero-grid { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(320px, .75fr); gap:16px; margin-top:22px; align-items:start; }
+    .panel {
+      padding:18px; border:1px solid #d7dee8; border-radius:22px; background:rgba(255,255,255,.92); box-shadow:0 10px 24px rgba(15,30,52,.04);
+    }
+    .panel h2 { margin:0 0 10px; font-size:1rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .hero-summary { display:grid; gap:14px; }
+    .report-meta {
+      display:grid; gap:12px;
+    }
+    .metric-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .metric { padding:14px; border:1px solid #dde5ee; border-radius:16px; background:#fff; }
+    .metric strong { display:block; font-size:1.35rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .metric span { color:var(--muted); font-size:.82rem; }
+    .meta-list { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+    .meta-list li {
+      padding:12px 13px; border:1px solid #dde5ee; border-radius:14px; background:#fbfcfe;
+      color:#29415d; line-height:1.55; font-size:.9rem;
+    }
+    .meta-list strong { display:block; margin-bottom:4px; color:#102134; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; }
+    .btn {
+      text-decoration:none; border-radius:12px; padding:10px 14px; font-weight:700; font-size:.92rem;
+      background:var(--brand); color:#fff; border:1px solid color-mix(in srgb, var(--brand) 65%, black);
+    }
+    .btn.alt { background:#fff; color:#16385f; border-color:#c0d0e2; }
+    .app-grid { display:grid; grid-template-columns:390px 1fr; gap:18px; margin-top:18px; align-items:start; }
+    .sidebar, .main { min-width:0; }
+    .sidebar { position:sticky; top:18px; align-self:start; }
+    .filters {
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;
+    }
+    .filter-chip {
+      border:1px solid var(--line); background:#fff; color:#29415d; padding:7px 10px; border-radius:999px; font-size:.8rem; font-weight:700; cursor:pointer;
+    }
+    .filter-chip.is-active { background:color-mix(in srgb, var(--brand) 12%, white); border-color:color-mix(in srgb, var(--brand) 30%, var(--line)); }
+    .filter-chip:focus-visible, .tab:focus-visible, .video-card:focus-visible, .actions a:focus-visible {
+      outline:3px solid color-mix(in srgb, var(--brand) 35%, white); outline-offset:2px;
+    }
+    .video-list { display:grid; gap:12px; margin-top:14px; }
+    .video-card {
+      width:100%; text-align:left; cursor:pointer; display:grid; grid-template-columns:126px 1fr; gap:14px;
+      padding:14px; border-radius:20px; border:1px solid #d9e1eb; background:#fff; box-shadow:0 8px 20px rgba(15,30,52,.04);
+      transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .video-card:hover, .video-card.is-active { transform:translateY(-1px); border-color:color-mix(in srgb, var(--brand) 36%, var(--line)); box-shadow:0 14px 28px rgba(13,34,66,.08); }
+    .video-thumb {
+      min-height:170px; border-radius:18px; background-size:cover; background-position:center; background-color:#0f1822;
+    }
+    .video-top { display:flex; gap:10px; align-items:center; }
+    .video-index {
+      width:34px; height:34px; display:grid; place-items:center; border-radius:12px;
+      background:color-mix(in srgb, var(--brand) 12%, white); color:color-mix(in srgb, var(--brand) 84%, black); font-weight:800;
+    }
+    .video-top strong { display:block; font-size:1rem; }
+    .video-top small { color:var(--muted); }
+    .video-summary { margin:10px 0 0; color:#30465f; line-height:1.58; font-size:.92rem; }
+    .video-meta, .media-meta {
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;
+    }
+    .video-meta span, .media-meta span {
+      padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:#f6f9fc; color:#476079; font-size:.78rem; font-weight:600;
+    }
+    .detail-workspace {
+      display:none; padding:18px; border-radius:24px; border:1px solid #d7dee8; background:#fff; box-shadow:0 12px 28px rgba(15,30,52,.05); position:sticky; top:18px;
+    }
+    .detail-workspace.is-active { display:block; }
+    .workspace-head { display:flex; justify-content:space-between; gap:16px; margin-bottom:14px; }
+    .workspace-kicker { color:var(--muted); font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+    .workspace-head h3 { margin:6px 0; font-size:1.5rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .workspace-head p { margin:0; color:#31485f; line-height:1.58; }
+    .workspace-badges { display:flex; gap:8px; flex-wrap:wrap; }
+    .badge {
+      display:inline-flex; padding:7px 10px; border-radius:999px; border:1px solid #c7d7ea; background:#f8fbff; color:#26415f; font-size:.78rem; font-weight:700;
+    }
+    .badge.alt { background:color-mix(in srgb, var(--brand2) 20%, white); }
+    .workspace-grid { display:grid; grid-template-columns:340px 1fr; gap:16px; }
+    .video-shell { border-radius:18px; overflow:hidden; background:#0d1620; }
+    video { display:block; width:100%; aspect-ratio:9/16; background:#0d1620; }
+    .video-shell-fallback { padding:12px; background:#f8fbff; }
+    .video-shell-fallback img { display:block; width:min(100%, 240px); height:auto; margin:0 auto; border-radius:14px; }
+    .video-fallback-note { margin-top:10px; color:#5b6b81; font-size:.84rem; line-height:1.5; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .actions a {
+      text-decoration:none; border-radius:11px; border:1px solid #bfd0e5; padding:8px 11px; background:#f9fcff; color:#16385f; font-size:.82rem; font-weight:700;
+    }
+    .actions a:last-child { background:color-mix(in srgb, var(--brand2) 18%, white); }
+    .tab-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .tab {
+      border:1px solid var(--line); background:#f6f9fc; color:#27405c; padding:9px 12px; border-radius:12px; font-weight:700; cursor:pointer;
+    }
+    .tab.is-active { background:color-mix(in srgb, var(--brand) 12%, white); border-color:color-mix(in srgb, var(--brand) 30%, var(--line)); color:color-mix(in srgb, var(--brand) 84%, black); }
+    .tab-panel { display:none; }
+    .tab-panel.is-active { display:block; }
+    .spotlight {
+      padding:16px; border-radius:18px; border:1px solid color-mix(in srgb, var(--brand) 22%, var(--line)); background:linear-gradient(180deg, color-mix(in srgb, var(--brand) 10%, white) 0%, white 100%);
+    }
+    .spotlight-label { display:inline-block; font-size:.76rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:color-mix(in srgb, var(--brand) 84%, black); }
+    .spotlight p { margin:8px 0 0; line-height:1.65; }
+    .detail-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; margin-top:12px; }
+    .detail-card { padding:14px; border-radius:16px; border:1px solid var(--line); background:#fff; }
+    .detail-card h4 { margin:0 0 8px; font-size:.94rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .detail-card p, .detail-card ul { margin:0; line-height:1.6; color:#2d4258; font-size:.88rem; }
+    .detail-wide { margin-top:12px; }
+    .mini-list { padding-left:18px; }
+    .empty { color:var(--muted); }
+    .action-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .action-card { padding:14px; border-radius:16px; border:1px solid var(--line); background:#fbfdff; }
+    .action-label { display:block; font-size:.74rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#4f647c; }
+    .action-card p { margin:8px 0 0; line-height:1.58; font-size:.9rem; white-space:pre-line; }
+    .brief-block { display:grid; gap:10px; margin-top:8px; }
+    .brief-section { padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .brief-section h5 { margin:0 0 6px; font-size:.82rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .brief-section p, .brief-section ul { margin:0; color:#2d4258; line-height:1.55; font-size:.88rem; }
+    .steal { background:#fff8ef; border-color:#f0dcc0; }
+    .avoid { background:#fff4f4; border-color:#efd1d1; }
+    .recipe { background:#f3f8ff; border-color:#d8e5f8; }
+    .test { background:#f2fbf7; border-color:#d0e7da; }
+    .keyframe-strip { margin-top:10px; overflow:auto; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .keyframe-strip img { display:block; width:min(100%, 420px); min-width:0; height:auto; margin:0 auto; }
+    .transcript-full {
+      margin:0; white-space:pre-wrap; word-break:break-word; font:.84rem/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+      background:#f8fbff; border:1px solid var(--line); border-radius:12px; padding:12px;
+    }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.82rem; }
+    th, td { text-align:left; vertical-align:top; padding:8px 7px; border-top:1px solid #dde6f1; }
+    th { color:#50657e; font-size:.73rem; text-transform:uppercase; letter-spacing:.04em; }
+    @media (max-width: 1180px) {
+      .app-grid { grid-template-columns:1fr; }
+      .sidebar, .detail-workspace { position:static; }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .metric-grid, .workspace-grid, .detail-grid, .action-grid { grid-template-columns:1fr; }
+      .video-card { grid-template-columns:1fr; }
+      video { aspect-ratio:16/9; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Meta Creative Teardown</span>
+      <h1>Z Grills Multitasker 11002B - Meta 视频素材拉片</h1>
+      <p class="sub">基于 Meta Ad Library active video 样本，围绕 Wi-Fi pellet grill 的卖点、脚本结构和可复刻拍摄方案。</p>
+      <div class="hero-grid">
+        <section class="panel">
+          <div class="hero-summary">
+            <div>
+              <h2>执行摘要</h2>
+              <p class="sub" style="margin-top:0;">这份页面遵循“先总览、再筛选、后深拆”的数据报告阅读路径，先明确样本口径，再进入单条素材拆解。</p>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><strong>9</strong><span>精选样本</span></div>
+              <div class="metric"><strong>16+</strong><span>最低存活天数</span></div>
+              <div class="metric"><strong>9</strong><span>品牌 / 店铺侧</span></div>
+              <div class="metric"><strong>0</strong><span>安装商 / 经销商侧</span></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="report-meta">
+            <h2>样本口径</h2>
+            <ul class="meta-list">
+              <li><strong>分析时间</strong>2026-05-30</li>
+              <li><strong>筛选规则</strong>仅保留 Meta Ad Library 中 active 视频素材；最终样本截至 2026-05-30 均存活超过 14 天。</li>
+              <li><strong>样本结构</strong>未发现 11002B / Multitasker 精确在投视频；样本覆盖 Z Grills 自有素材、直接竞品 pellet grill、以及 Wi-Fi/食物结果/风味证明等邻近机制素材。</li>
+              <li><strong>阅读方式</strong>左侧先按优先级筛样本，右侧依次看“为什么能打 / 怎么拍 / 怎么复刻”。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="app-grid">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>跨视频共性</h2>
+          <ul><li>Meta 中未检索到直接包含 11002B 或 Multitasker 的在投视频；最终采用 Z Grills 自有相邻型号/offer + pellet grill 竞品/邻近机制样本。</li><li>能打的素材不是先报参数，而是先给结果或痛点：烟、肉、等人点炉、过夜不用守、容量装满。</li><li>高客单 grill 最需要“功能可视化”：PID、Wi-Fi、探针、料仓、倒颗粒、满架容量都要用手操作拍出来。</li><li>适合 11002B 的首轮创意应拆成三条：UGC评测、食物结果、App远程控温/过夜长烤。</li><li>短视频可以做 15 秒无口播补量，但主力冷启动建议 35-60 秒 creator 讲解，因为 11002B 需要解释价值。</li></ul>
+        </section>
+        <section class="panel" style="margin-top:18px;">
+          <h2>参考列表</h2>
+          <p class="sub" style="margin-top:6px;">先在这里选“值得研究的样本”，再到右侧看为什么能打、怎么拍、怎么复刻。</p>
+          <div class="filters">
+            <button class="filter-chip is-active" type="button" data-filter="all">全部</button>
+            <button class="filter-chip" type="button" data-filter="高优先级">高优先级</button>
+            <button class="filter-chip" type="button" data-filter="适合冷启动拉停滑">冷启动</button>
+            <button class="filter-chip" type="button" data-filter="适合 warm traffic 降疑虑">降疑虑</button>
+          </div>
+          <div class="video-list">
+            
+            <button class="video-card is-active" type="button"
+              data-target="sample-904524242290320"
+              data-priority="高优先级"
+              data-hook="烟雾视觉 + UGC开箱夸赞"
+              data-fit="自有品牌/强相关">
+              <div class="video-thumb" style="background-image:url('by_ad/904524242290320/keyframes/frame_001.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">01</span>
+                  <div>
+                    <strong>Z Grills</strong>
+                    <small>烟雾视觉 + UGC开箱夸赞</small>
+                  </div>
+                </div>
+                <p class="video-summary">用真实烟雾开场，把「旗舰」「双探针」「App/手动控制」「大料仓」串成一段低门槛口播，适合 11002B 做冷启动卖点认知。</p>
+                <div class="video-meta">
+                  <span>高优先级</span>
+                  <span>自有品牌/强相关</span>
+                  <span>35s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-27487379830865159"
+              data-priority="高优先级"
+              data-hook="功能深讲 + 风险逆转"
+              data-fit="自有品牌/强相关">
+              <div class="video-thumb" style="background-image:url('by_ad/27487379830865159/keyframes/frame_001.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">02</span>
+                  <div>
+                    <strong>Z Grills</strong>
+                    <small>功能深讲 + 风险逆转</small>
+                  </div>
+                </div>
+                <p class="video-summary">这条更像“懂行的人给你验机”：PID ±5°F、双探针、Wi-Fi、料仓、倒颗粒、性价比，适合做 11002B 的中漏斗解释版。</p>
+                <div class="video-meta">
+                  <span>高优先级</span>
+                  <span>自有品牌/强相关</span>
+                  <span>77s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-1483965303203615"
+              data-priority="高优先级"
+              data-hook="品牌宣言 + 食物欲望"
+              data-fit="直接竞品">
+              <div class="video-thumb" style="background-image:url('by_ad/1483965303203615/keyframes/frame_001.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">03</span>
+                  <div>
+                    <strong>Pit Boss Grills</strong>
+                    <small>品牌宣言 + 食物欲望</small>
+                  </div>
+                </div>
+                <p class="video-summary">30 秒高质感品牌片：火、烟、肉、餐桌、America’s #1 的权威标签，适合 11002B 学“味道结果先行”的视觉资产。</p>
+                <div class="video-meta">
+                  <span>高优先级</span>
+                  <span>直接竞品</span>
+                  <span>30s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-4118603398431724"
+              data-priority="高优先级"
+              data-hook="三理由清单"
+              data-fit="直接竞品/高端机制">
+              <div class="video-thumb" style="background-image:url('by_ad/4118603398431724/keyframes/frame_001.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">04</span>
+                  <div>
+                    <strong>Recteq</strong>
+                    <small>三理由清单</small>
+                  </div>
+                </div>
+                <p class="video-summary">强 UGC 评测结构：3 reasons why，聚焦 dual mode、1250°F、adaptive sear control。适合 11002B 复刻为“三个不守炉理由”。</p>
+                <div class="video-meta">
+                  <span>高优先级</span>
+                  <span>直接竞品/高端机制</span>
+                  <span>51s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-1501460474764800"
+              data-priority="中优先级"
+              data-hook="极短产品结果"
+              data-fit="直接竞品/短视频">
+              <div class="video-thumb" style="background-image:url('by_ad/1501460474764800/keyframes/frame_001.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">05</span>
+                  <div>
+                    <strong>Weber Grills</strong>
+                    <small>极短产品结果</small>
+                  </div>
+                </div>
+                <p class="video-summary">15 秒无口播/音乐型：用“morning smoke into evening sear”一句话把全天候能力讲完。适合 11002B 做超短再营销或素材补量。</p>
+                <div class="video-meta">
+                  <span>中优先级</span>
+                  <span>直接竞品/短视频</span>
+                  <span>15s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-2040779053353094"
+              data-priority="高优先级"
+              data-hook="新品容量宣告"
+              data-fit="直接竞品/容量+保温">
+              <div class="video-thumb" style="background-image:url('by_ad/2040779053353094/keyframes/frame_001.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">06</span>
+                  <div>
+                    <strong>Grilla Grills</strong>
+                    <small>新品容量宣告</small>
+                  </div>
+                </div>
+                <p class="video-summary">30 秒产品宣告片，用“first vertical smoker / largest / most efficient / 1600 sq in / double-insulated”建立大容量和效率心智，最适合借给 11002B 的 dual-wall + 1068 sq in。</p>
+                <div class="video-meta">
+                  <span>高优先级</span>
+                  <span>直接竞品/容量+保温</span>
+                  <span>30s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-1469710734638331"
+              data-priority="中优先级"
+              data-hook="生活痛点 POV"
+              data-fit="邻近品类/UGC食物结果">
+              <div class="video-thumb" style="background-image:url('by_ad/1469710734638331/keyframes/frame_001.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">07</span>
+                  <div>
+                    <strong>Ninja Kitchen / The Cooking Nurse</strong>
+                    <small>生活痛点 POV</small>
+                  </div>
+                </div>
+                <p class="video-summary">强 UGC 食谱片：从“等别人点炉”痛点开场，到腌鸡、颗粒、App 控制、成品和家人试吃。11002B 可借它做“不会烤也能出结果”的生活化脚本。</p>
+                <div class="video-meta">
+                  <span>中优先级</span>
+                  <span>邻近品类/UGC食物结果</span>
+                  <span>63s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-1220930826548666"
+              data-priority="中优先级"
+              data-hook="产品动画 + App证据"
+              data-fit="邻近/智能控制">
+              <div class="video-thumb" style="background-image:url('by_ad/1220930826548666/keyframes/frame_001.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">08</span>
+                  <div>
+                    <strong>FireBoard</strong>
+                    <small>产品动画 + App证据</small>
+                  </div>
+                </div>
+                <p class="video-summary">几乎无口播，用屏幕字解释 Pellet Drive：connectivity、App alerts、mounting options、upgrade your grill。适合借给 11002B 拍 Wi-Fi 价值解释。</p>
+                <div class="video-meta">
+                  <span>中优先级</span>
+                  <span>邻近/智能控制</span>
+                  <span>32s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-26332933129742996"
+              data-priority="中优先级"
+              data-hook="喜剧剧情 + 口味升级"
+              data-fit="邻近/风味证明">
+              <div class="video-thumb" style="background-image:url('by_ad/26332933129742996/keyframes/frame_001.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">09</span>
+                  <div>
+                    <strong>Bear Mountain BBQ</strong>
+                    <small>喜剧剧情 + 口味升级</small>
+                  </div>
+                </div>
+                <p class="video-summary">99 秒剧情广告，用“刚用完第一袋 pellets”的场景，把 pellets 从耗材变成 pitmaster 身份升级。11002B 可借“身份升级”和口味差异，但时长要大幅压缩。</p>
+                <div class="video-meta">
+                  <span>中优先级</span>
+                  <span>邻近/风味证明</span>
+                  <span>99s</span>
+                </div>
+              </div>
+            </button>
+            
+          </div>
+        </section>
+      </aside>
+
+      <section class="main">
+        
+            <section class="detail-workspace is-active" id="sample-904524242290320">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Z Grills</h3>
+                  <p>用真实烟雾开场，把「旗舰」「双探针」「App/手动控制」「大料仓」串成一段低门槛口播，适合 11002B 做冷启动卖点认知。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">高优先级</span>
+                  <span class="badge alt">自有品牌/强相关</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/904524242290320/keyframes/frame_001.jpg" src="by_ad/904524242290320/video.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 35s</span>
+                    <span>存活 86 天</span>
+                    <span>Hook 烟雾视觉 + UGC开箱夸赞</span>
+                    <span>CTA Learn More</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=904524242290320" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/904524242290320/video.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.zgrills.com/pages/special-offers?utm_source=facebook&amp;utm_medium=cpc&amp;utm_campaign=kavey-0305-01-VIDEO-PRODUCT&amp;fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExYmZpdW8wZzRmSFZSdGRsVHNydGMGYXBwX2lkDzU0MTYzOTQ5Mzg4OTAyNQABHvVVgWA5iAML5J1ITRlEPHqVUUCf0dKy3Rfr4lymIZo67dcHrEhLhnbuW6YI_aem_36rBEM1Nc-hv5XmsOvNkoQ" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>用真实烟雾开场，把「旗舰」「双探针」「App/手动控制」「大料仓」串成一段低门槛口播，适合 11002B 做冷启动卖点认知。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 mp4 音轨经 whisper-cli / ggml-base.bin 转写；口音导致个别词弱识别，核心卖点由字幕/关键帧校验。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它把“香味/烟感”这种感性结果放在第一帧，再用手持指物把智能控制和大料仓讲成可见部件。对 11002B 这种高客单 grill，先证明“会出烟、能控制、能长时间烤”，比纯参数页更容易建立购买信心。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>0-3 秒先给烟雾和近景机身，口播直接说 smoke / awesome pellet grill。视觉先证明“它真的在冒烟”，比先讲参数更容易停滑。风险是画面烟雾较重、品牌型号不够清楚。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>注意力来自烟雾和 TikTok UGC口吻，随后用机身近景依次解释储物、赠送 cover、双探针、App/手动控制和料仓容量，最后以“想要好 pellet grill 就看它”收束。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>真实使用场景：烟雾和机身非棚拍，降低广告感。</li><li>功能簇：双探针/App/手动控制/料仓一起出现，建立“够全”的认知。</li><li>低认知成本：一句一句指物讲解，不需要复杂剪辑。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>没有强折扣，走软 CTA 和产品信任；适合 TOF/冷启动，不适合直接促销承接。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><div class="keyframe-strip"><img src="by_ad/904524242290320/contact_sheet.jpg" alt="keyframe contact sheet" /></div></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0-5s</td><td>partial</td><td></td><td>看到大量烟雾，称这是一台很棒的 pellet grill。</td><td>转写将品牌词识别不稳，但字幕和画面指向 Z Grills。</td></tr><tr><td>5-14s</td><td>partial</td><td></td><td>提到旗舰、储物空间和附带 cover。</td><td></td></tr><tr><td>14-22s</td><td>clear</td><td></td><td>讲到两个探针、可连接 App，也可手动控制。</td><td></td></tr><tr><td>22-30s</td><td>partial</td><td></td><td>强调料仓容量足够长时间烤 brisket。</td><td></td></tr><tr><td>30-35s</td><td>partial</td><td></td><td>收束为推荐 Z Grills，并提示查看链接。</td><td></td></tr></tbody></table></div>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0-3s</td><td>hook</td><td>烟雾和机身近景先出现，口播夸“烟量/好 grill”。</td><td>look at all that smoke</td><td>先卖结果感，再进参数。</td></tr><tr><td>3-10s</td><td>定位</td><td>说明这是 Z Grills 旗舰，并扫到机身与储物。</td><td>their flagship</td><td>把普通烤炉升级为旗舰选择。</td></tr><tr><td>10-20s</td><td>机制</td><td>展示 cover、双探针、App 或手动控制。</td><td>two probes / app</td><td>让智能控制变成可见部件。</td></tr><tr><td>20-30s</td><td>使用证明</td><td>强调大料仓可支撑长时间 brisket。</td><td>hopper</td><td>对应长烤“不用守着”的核心顾虑。</td></tr><tr><td>30-35s</td><td>cta</td><td>回到整机与链接提示。</td><td>link below</td><td>弱销售，不破坏 UGC可信度。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>竖屏手持；前 5 秒烟雾+logo+烤箱门，之后多是机身局部近景。字幕密度中等，画面变化约 4-6 秒一次。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>烟雾能抓住前 2 秒，双探针/App/料仓是中段留存点；若用户已懂 pellet grill，后半缺少食物成品可能掉完播。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>用烟雾开场后马上切到 PID/Wi-Fi/探针/料仓四个可见证据点。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要只拍机身局部到结束，11002B 需要补一段 brisket/ribs 成品来闭环。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给兼职视频的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>让冷流量在 10 秒内明白 11002B 是“能过夜、能远程看、容量够大”的 pellet grill。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-3s：先说“看这个烟量/这不是普通烤炉”。</li><li>3-10s：点名 11002B / Wi-Fi / PID ±5°F。</li><li>10-22s：展示双探针、App温控、28lb料仓。</li><li>22-34s：展示一块正在烤的肉或满架容量。</li><li>结尾：一句软 CTA，引导查看 deal 或产品页。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>开盖烟雾近景</li><li>logo与整机 1 秒</li><li>手指点控制面板和探针口</li><li>手机 App 温度画面</li><li>打开料仓看颗粒</li><li>成品切开或夹起</li><li>CTA 机身定格</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>11002B 实机</li><li>手机 App 录屏/拍屏</li><li>牛胸/肋排/鸡翅任一成品</li><li>字幕模板</li><li>产品页优惠信息</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>9:16，35-45 秒</li><li>每 3-5 秒换一个证据画面</li><li>字幕保留在下 20% 安全区以上</li><li>功能词用黄/白高亮</li><li>结尾 2 秒给型号+CTA</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>A/B 首帧：烟雾开盖 vs App 异常提醒/远程看温度。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-27487379830865159">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Z Grills</h3>
+                  <p>这条更像“懂行的人给你验机”：PID ±5°F、双探针、Wi-Fi、料仓、倒颗粒、性价比，适合做 11002B 的中漏斗解释版。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">高优先级</span>
+                  <span class="badge alt">自有品牌/强相关</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/27487379830865159/keyframes/frame_001.jpg" src="by_ad/27487379830865159/video.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 77s</span>
+                    <span>存活 22 天</span>
+                    <span>Hook 功能深讲 + 风险逆转</span>
+                    <span>CTA View details</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=27487379830865159" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/27487379830865159/video.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.zgrills.com/pages/upgrade?utm_source=facebook&amp;utm_medium=cpc&amp;utm_campaign=gaby&amp;fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExYmZpdW8wZzRmSFZSdGRsVHNydGMGYXBwX2lkDzU0MTYzOTQ5Mzg4OTAyNQABHnO0b7GkU-7eiMgG8R6is0JNv7AQHtwKFjWgkPy-DavhTtDGIpPL2q3fjA3j_aem_GonpjAEk4my5z2apqqG-oA" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>这条更像“懂行的人给你验机”：PID ±5°F、双探针、Wi-Fi、料仓、倒颗粒、性价比，适合做 11002B 的中漏斗解释版。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地音轨 whisper 转写；口播清楚，少量品牌词/专有名词弱识别。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它把高客单 grill 的购买风险拆成具体顾虑：控温准不准、探针怎么走线、Wi-Fi 是否可靠、料仓能否撑一整块 brisket、换颗粒麻不麻烦。每个顾虑都有画面证据，所以更像评测而不是广告。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>首帧从料仓/控制器进入，不是强视觉钩子，但立刻进入“我喜欢的功能”。适合已经对 pellet grill 有兴趣的人，不适合完全冷流量第一条。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>按功能痛点排序：控温稳定 -&gt; 探针走线不漏风 -&gt; Wi-Fi 远程控制 -&gt; 大料仓长烤 -&gt; 倒颗粒换风味 -&gt; 价格/代工背书。结构完整但开场偏慢。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>专业拆机式信任：每个功能都指到实物。</li><li>痛点解释：探针线穿盖会漏风、影响温度，给出端口解决。</li><li>风险逆转：价格与品牌代工故事降低高客单犹豫。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>不是折扣型 offer，而是“同价位功能更完整”的价值 offer；适合重定向和加购前教育。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><div class="keyframe-strip"><img src="by_ad/27487379830865159/contact_sheet.jpg" alt="keyframe contact sheet" /></div></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0-12s</td><td>clear</td><td></td><td>喜欢 PID 控制器，称控温可在较小范围内稳定。</td><td></td></tr><tr><td>12-22s</td><td>clear</td><td></td><td>双温度探针通过有密封的端口进入，不需要夹在上盖。</td><td></td></tr><tr><td>22-34s</td><td>clear</td><td></td><td>可用 Bluetooth/Wi-Fi 控制，Wi-Fi 在房产范围内工作良好；料仓很大。</td><td></td></tr><tr><td>34-50s</td><td>clear</td><td></td><td>一整块 brisket 也够用，后部倒料设计便于换颗粒味道。</td><td></td></tr><tr><td>50-77s</td><td>partial</td><td></td><td>认为同价位很难找到接近的产品，并用制造背景支持品质判断。</td><td></td></tr></tbody></table></div>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0-8s</td><td>机制</td><td>从 PID 控制器和探针口开始，讲控温稳定。</td><td>PID controller</td><td>直接回答高客单 grill 的第一顾虑。</td></tr><tr><td>8-18s</td><td>痛点</td><td>解释探针线不用夹在上盖，减少漏风。</td><td>dual probes</td><td>把小设计讲成温控优势。</td></tr><tr><td>18-31s</td><td>便利</td><td>展示 Wi-Fi/Bluetooth 控制和大料仓。</td><td>Wi-Fi works</td><td>远程安心和长烤能力合并。</td></tr><tr><td>31-48s</td><td>操作证明</td><td>演示后部倒颗粒，换风味更容易。</td><td>dump the pellets</td><td>解决清理/换味麻烦。</td></tr><tr><td>48-77s</td><td>信任/价格</td><td>谈价格、制造背景、质量感。</td><td>price</td><td>降低购买犹豫。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>创作者站在整机旁一镜到底，插入 App 温度画面和料仓细节。画面朴素但证据密度高，字幕帮助无声理解。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>前 3 秒不够锋利，但中段的 App/料仓/倒颗粒对认真买家有强留存；可剪出 25 秒短版提升冷启动。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>“一个痛点一个部件”的讲法：不要只列参数，要解释这个参数解决什么麻烦。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>避免 70 秒以上一镜到底，可剪成 3 条短素材。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给兼职视频的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>让考虑 11002B 的用户相信它不是便宜替代，而是功能完整、控温靠谱、长烤省心。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>开头用“我最喜欢 11002B 的 5 个设计”而不是直接泛夸。</li><li>每个功能先讲痛点，再展示部件。</li><li>必须出现 PID ±5°F、Wi-Fi、双探针、大料仓、倒颗粒。</li><li>中段插入“我烤一整块 brisket 也够”的使用语境。</li><li>结尾用价格/保修/升级计划做风险逆转。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>控制器特写</li><li>探针穿线端口</li><li>手机 Wi-Fi 控温画面</li><li>料仓装满颗粒</li><li>倒颗粒口操作</li><li>整机旁总结</li><li>价格/优惠 overlay</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>实机与可运行 App</li><li>探针线和肉探针</li><li>不同口味颗粒</li><li>长烤食材或成片</li><li>优惠与保修信息</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>60-75 秒评测版；另导出 20 秒短版</li><li>每个功能段用大字标题</li><li>保留真实环境音/口播</li><li>镜头多停在手操作位置</li><li>结尾加产品页 CTA</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>测试 3 条短版：Wi-Fi 远程控温版、28lb 长烤版、倒颗粒换风味版。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-1483965303203615">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Pit Boss Grills</h3>
+                  <p>30 秒高质感品牌片：火、烟、肉、餐桌、America’s #1 的权威标签，适合 11002B 学“味道结果先行”的视觉资产。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">高优先级</span>
+                  <span class="badge alt">直接竞品</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1483965303203615/keyframes/frame_001.jpg" src="by_ad/1483965303203615/video.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 30s</span>
+                    <span>存活 31 天</span>
+                    <span>Hook 品牌宣言 + 食物欲望</span>
+                    <span>CTA Shop Now</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1483965303203615" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1483965303203615/video.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://ad.doubleclick.net/ddm/trackclk/N2615143.4828937METAFACEBOOK/B35637312.444408753;dc_trk_aid=637495520;dc_trk_cid=254613938;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;gdpr=$%7BGDPR%7D;gdpr_consent=$%7BGDPR_CONSENT_755%7D;ltd=;dc_tdv=1" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>30 秒高质感品牌片：火、烟、肉、餐桌、America’s #1 的权威标签，适合 11002B 学“味道结果先行”的视觉资产。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地音轨 whisper 转写；口播清楚，关键帧显示火焰、烟熏肉、切肉与餐桌。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它不是从产品参数切入，而是先让用户“想吃”。随后再把 fast/steady/control 三个抽象卖点塞进 2-3 个画面，最后用 #1 作为信任钉子。11002B 可借这个顺序，但要补 Wi-Fi 与容量差异。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>0-3 秒从男人倒 pellet/操作 grill 开始，接火焰与烟；口播以“wood-fired flavor”建立类别权威。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>先占位“#1/wood-fired flavor”，再列 fast starts、steady heat、total control，再用肉和餐桌证明 taste standard，最后品牌黑底收口。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>权威标签：#1 pellet grill 放在结尾强化记忆。</li><li>感官证明：火焰、烟、切肉、餐桌替代参数。</li><li>三连功能词：fast starts / steady heat / total control，简单可记。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>硬 CTA 为 Shop Now，但没有价格；靠品牌权威和味觉想象驱动点击。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><div class="keyframe-strip"><img src="by_ad/1483965303203615/contact_sheet.jpg" alt="keyframe contact sheet" /></div></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0-8s</td><td>clear</td><td></td><td>称自己是 wood-fired flavor 领域的 boss。</td><td></td></tr><tr><td>8-16s</td><td>clear</td><td></td><td>列出快启动、稳定加热、完全控制和多种烹饪方式。</td><td></td></tr><tr><td>16-24s</td><td>clear</td><td></td><td>用“需要证明吗”转向食物结果。</td><td></td></tr><tr><td>24-30s</td><td>clear</td><td></td><td>邀请品尝标准，并强调 America’s #1 pellet grill。</td><td></td></tr></tbody></table></div>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0-5s</td><td>hook</td><td>操作 grill 与火焰烟雾，建立 wood-fired flavor。</td><td>wood-fired flavor</td><td>先给类别欲望。</td></tr><tr><td>5-13s</td><td>机制</td><td>快启动、稳热、可控、可 grill/smoke/sear。</td><td>steady heat</td><td>三词降低记忆成本。</td></tr><tr><td>13-22s</td><td>proof</td><td>烟熏肉、切肉、餐桌。</td><td>Need proof?</td><td>用成品证明味道。</td></tr><tr><td>22-30s</td><td>authority/cta</td><td>品牌黑底和 #1 pellet grill。</td><td>number one pellet grill</td><td>收束为品牌选择。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>电影感高，1-2 秒一切，近景火焰和肉类纹理强；字幕/大字少，适合品牌资产充足的成熟品牌。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>高制作质感和食物镜头能撑完播；但对价格敏感用户缺少功能/优惠解释。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>先拍食欲资产，再把功能词压成 3 个短语。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要只做大片质感，11002B 仍需解释为什么值得 1000 美元以上。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给兼职视频的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>把 11002B 从“参数产品”变成“周末餐桌结果”的购买理由。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-3s：火/烟/肉近景，不先讲价格。</li><li>3-10s：三连词：Set it / Smoke it / Share it 或 Smoke / Sear / Relax。</li><li>10-20s：切 PID/Wi-Fi/大容量作为幕后原因。</li><li>20-30s：餐桌+CTA。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>倒颗粒</li><li>点火/烟雾</li><li>肉在架上</li><li>探针插肉</li><li>切开流汁</li><li>家人餐桌</li><li>机身+CTA</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>高质感食物镜头</li><li>暗部火焰/烟雾素材</li><li>11002B 整机</li><li>品牌 claim/优惠</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>15/30 秒两版</li><li>每 1.5-2.5 秒切镜</li><li>文字少而大</li><li>声音保留油脂滋滋/切肉声</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>测试“先食物后功能” vs “先功能后食物”的 30 秒版本。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-4118603398431724">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Recteq</h3>
+                  <p>强 UGC 评测结构：3 reasons why，聚焦 dual mode、1250°F、adaptive sear control。适合 11002B 复刻为“三个不守炉理由”。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">高优先级</span>
+                  <span class="badge alt">直接竞品/高端机制</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/4118603398431724/keyframes/frame_001.jpg" src="by_ad/4118603398431724/video.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 51s</span>
+                    <span>存活 25 天</span>
+                    <span>Hook 三理由清单</span>
+                    <span>CTA Shop Now</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=4118603398431724" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/4118603398431724/video.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.recteq.com/?utm_source=facebook&amp;utm_medium=paid&amp;utm_campaign=%7B%7Bcampaign.name%7D%7D&amp;utm_content=%7B%7Bad.name%7D%7D&amp;tw_source=%7B%7Bsite_source_name%7D%7D&amp;tw_adid=%7B%7Bad.id%7D%7D&amp;fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExYmZpdW8wZzRmSFZSdGRsVHNydGMGYXBwX2lkDzU0MTYzOTQ5Mzg4OTAyNQABHu76dDiImt6Tui95gplIGyl4AYsZtqEjOA7yvgFDwTefacPtEl0iuQWBbFlF_aem_YLuFdu-luoJt7LqOioHWuQ" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>强 UGC 评测结构：3 reasons why，聚焦 dual mode、1250°F、adaptive sear control。适合 11002B 复刻为“三个不守炉理由”。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地音轨 whisper 转写清楚；关键帧与屏幕字完整对应。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它把一个复杂新品压成三个明确理由，每个理由都有画面证据和屏幕字。对 11002B，最值得借的是“列表承诺 + 每点一个部件/结果”，可以把技术功能变成可消费的信息。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>0-3 秒近脸+大字“三个原因”，直接制造信息缺口；人脸占屏强，适合 Reels/TikTok。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>先承诺三理由，再逐个解释双模式、极高温、火焰控制；每个理由有手势/烤肉/炉内火焰画面支持，最后到 recteq.com。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>列表钩子：观众知道有 3 点，完播动机更强。</li><li>机制差异：dual mode 和 adaptive sear control 是“为什么不同”。</li><li>极限数字：1250°F 给强记忆点。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>以新品/高性能为 offer，没有价格；CTA 直接去官网。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><div class="keyframe-strip"><img src="by_ad/4118603398431724/contact_sheet.jpg" alt="keyframe contact sheet" /></div></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0-7s</td><td>clear</td><td></td><td>会给出 X Fire Pro 改变 grilling 的三个原因。</td><td></td></tr><tr><td>7-18s</td><td>clear</td><td></td><td>第一点是双模式烹饪，可低慢烟熏也可高温 sear。</td><td></td></tr><tr><td>18-30s</td><td>clear</td><td></td><td>第二点是高温，可到 1250°F。</td><td></td></tr><tr><td>30-43s</td><td>clear</td><td></td><td>第三点是 adaptive sear control，可控制火焰。</td><td></td></tr><tr><td>43-51s</td><td>clear</td><td></td><td>总结它既是 grill 也是 smoker，并提示官网。</td><td></td></tr></tbody></table></div>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0-5s</td><td>hook</td><td>近脸承诺“三个原因”。</td><td>three reasons</td><td>制造完播框架。</td></tr><tr><td>5-17s</td><td>reason 1</td><td>双模式 cooking，低慢烟熏和高温 grill。</td><td>dual mode cooking</td><td>先讲使用场景差异。</td></tr><tr><td>17-29s</td><td>reason 2</td><td>1250°F 高温与肉在火上。</td><td>hottest pellet grill</td><td>极限数字钉住记忆。</td></tr><tr><td>29-45s</td><td>reason 3</td><td>adaptive sear control 控制火焰。</td><td>full control</td><td>解释高温如何可控。</td></tr><tr><td>45-51s</td><td>cta</td><td>总结 grill/smoker/hottest 并导官网。</td><td>available</td><td>清楚收口。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>竖屏 creator 口播，字幕大而密；人脸与炉内高温画面交替，画面意义约 5 秒换一次。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>列表结构和数字强，完播可能好；若观众不追求 sear，高温点可能不如“远程省心”普适。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>用“3 reasons”做信息承诺。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要借 1250°F 这类不可支撑的极限 claim；换成 11002B 自己能证明的 ±5°F/Wi-Fi/28lb。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给兼职视频的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>做“3 reasons the 11002B is built for overnight cooks”。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-3s：Three reasons this pellet grill changes overnight cooks。</li><li>Reason 1：PID ±5°F，不用 babysit。</li><li>Reason 2：Wi-Fi + probes，床上/院子里看温度。</li><li>Reason 3：28lb hopper + 1068 sq in，一次烤大餐。</li><li>结尾：Memorial Day/当前优惠 CTA。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>创作者正脸开场</li><li>控制器温度稳定画面</li><li>手机 App 画面</li><li>双探针插入肉</li><li>料仓和满架食物</li><li>成品+CTA</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>creator一位</li><li>11002B 实机</li><li>手机 App</li><li>探针/食材</li><li>优惠信息</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>45 秒内</li><li>每个 reason 用固定标题条</li><li>人脸不超过连续 4 秒</li><li>证据镜头必须紧跟标题</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>测试标题：3 reasons vs Stop babysitting your smoker。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-1501460474764800">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Weber Grills</h3>
+                  <p>15 秒无口播/音乐型：用“morning smoke into evening sear”一句话把全天候能力讲完。适合 11002B 做超短再营销或素材补量。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">中优先级</span>
+                  <span class="badge alt">直接竞品/短视频</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1501460474764800/keyframes/frame_001.jpg" src="by_ad/1501460474764800/video.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 15s</span>
+                    <span>存活 16 天</span>
+                    <span>Hook 极短产品结果</span>
+                    <span>CTA Shop Now</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1501460474764800" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1501460474764800/video.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.weber.com/US/en/wood-pellet/searwood/?fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExYmZpdW8wZzRmSFZSdGRsVHNydGMGYXBwX2lkDzU0MTYzOTQ5Mzg4OTAyNQABHiuWYsU9sG3I_qYqk71m4slUZ0EKvP9fA0Zl9IY_Xj2tNucvzrtYNEKa8s4J_aem_VesSgfPXoms99SvNqzn91A" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>15 秒无口播/音乐型：用“morning smoke into evening sear”一句话把全天候能力讲完。适合 11002B 做超短再营销或素材补量。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地转写仅检测到音乐，无可用口播；分析基于关键帧、屏幕字和 Ad Library 卡片文案。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>visual-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它用一个时间跨度把 pellet grill 的多功能卖点变成生活场景：早上烟熏、晚上煎烤。对 11002B，短版可以把“overnight smoke, dinner sear, phone-controlled”压成同样的一句话。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>首帧就是机身+大字 Morning smoke into evening sear，时间跨度和双场景很清楚，适合无声浏览。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>一个句子承诺早上低慢烟熏、晚上高温 sear；画面用烟、肉和烤痕闭环。没有展开机制，靠品牌和短时长完成。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>一句话场景化：全天使用价值比参数更容易懂。</li><li>无声友好：屏幕字承担完整脚本。</li><li>品牌信任：Weber 自带成熟品牌背书。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>单 SKU/系列 CTA，Shop Now；无价格无折扣。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><div class="keyframe-strip"><img src="by_ad/1501460474764800/contact_sheet.jpg" alt="keyframe contact sheet" /></div></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>No spoken audio; screen text/keyframes only.</p>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0-5s</td><td>hook</td><td>机身/烟雾+大字，建立 morning smoke。</td><td>No spoken audio</td><td>无声用户也能读到核心场景。</td></tr><tr><td>5-10s</td><td>proof</td><td>肉在 grill 上，烟和热力出现。</td><td>No spoken audio</td><td>把承诺具象成食物。</td></tr><tr><td>10-15s</td><td>cta</td><td>烤痕成品+Shop Now。</td><td>No spoken audio</td><td>短促完成转化。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>横版素材嵌在 Meta 视频里，3 个核心画面：机身、烟、肉；切换很快，文本固定。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>15 秒短，信息极少但完成率应高；问题是无法说清为什么比竞品好。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>把多功能压成一句生活化对比。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要在冷启动只投这种短片，缺少差异解释。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给兼职视频的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>制作 11002B 的 15 秒再营销短版。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>屏幕字一句：Overnight smoke. Dinner-ready sear.</li><li>不要口播也能看懂。</li><li>出现 Wi-Fi/PID 的小角标。</li><li>结尾型号+优惠。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>夜晚/清晨烟雾</li><li>手机温度画面</li><li>肉上架</li><li>傍晚成品烤痕</li><li>机身+CTA</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>烟雾素材</li><li>食物前后对比</li><li>App 画面</li><li>产品优惠</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>15 秒</li><li>大字始终可读</li><li>每 4-5 秒一个画面</li><li>适配 9:16 裁切</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>测试无口播 15 秒 vs 有 creator 口播 25 秒。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-2040779053353094">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Grilla Grills</h3>
+                  <p>30 秒产品宣告片，用“first vertical smoker / largest / most efficient / 1600 sq in / double-insulated”建立大容量和效率心智，最适合借给 11002B 的 dual-wall + 1068 sq in。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">高优先级</span>
+                  <span class="badge alt">直接竞品/容量+保温</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/2040779053353094/keyframes/frame_001.jpg" src="by_ad/2040779053353094/video.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 30s</span>
+                    <span>存活 198 天</span>
+                    <span>Hook 新品容量宣告</span>
+                    <span>CTA Shop Now</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=2040779053353094" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/2040779053353094/video.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.grillagrills.com/product/4001294?utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=advantage_plus_shopping&amp;fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExYmZpdW8wZzRmSFZSdGRsVHNydGMGYXBwX2lkDzU0MTYzOTQ5Mzg4OTAyNQABHnO0b7GkU-7eiMgG8R6is0JNv7AQHtwKFjWgkPy-DavhTtDGIpPL2q3fjA3j_aem_GonpjAEk4my5z2apqqG-oA" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>30 秒产品宣告片，用“first vertical smoker / largest / most efficient / 1600 sq in / double-insulated”建立大容量和效率心智，最适合借给 11002B 的 dual-wall + 1068 sq in。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地音轨 whisper 转写清楚；关键帧显示控制面板、烟、挂肉、整机与 Mammoth 标识。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它把“容量/效率”这种参数变成连续的大画面：控制器、烟、挂肉、整机。11002B 的 1068 sq in 和双层保温也需要这样拍，不要只在文案里写。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>0-3 秒直接给控制器/操作手和烟熏状态，口播“Feast your eyes”进入新品感；不是痛点钩子，但产品气势足。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>先宣布“第一台/最大/最高效”，再给具体容量数字和挂肉空间，最后用 mammoth 三连词和官网 CTA。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>新品权威：first / largest / most efficient。</li><li>硬规格证明：1600 sq in、可扩展、6 cubic feet。</li><li>命名记忆：Mammoth 与大容量一致。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>无折扣，走新品与规格优势；Shop Now 简单直接。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><div class="keyframe-strip"><img src="by_ad/2040779053353094/contact_sheet.jpg" alt="keyframe contact sheet" /></div></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0-8s</td><td>clear</td><td></td><td>介绍 Grilla 首款 vertical smoker，称其是最大、最高效的 pellet smoker。</td><td></td></tr><tr><td>8-18s</td><td>clear</td><td></td><td>说明有 1600 sq in 烹饪面积，可扩展到更大。</td><td></td></tr><tr><td>18-24s</td><td>clear</td><td></td><td>提到 6 cubic feet 挂肉空间。</td><td></td></tr><tr><td>24-30s</td><td>clear</td><td></td><td>用容量、效率、性能总结，并引导官网。</td><td></td></tr></tbody></table></div>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0-5s</td><td>hook</td><td>控制器与烟，宣布第一台 vertical smoker。</td><td>Feast your eyes</td><td>新品感开场。</td></tr><tr><td>5-14s</td><td>spec proof</td><td>强调最大、最高效 pellet smoker。</td><td>largest most efficient</td><td>建立功能定位。</td></tr><tr><td>14-24s</td><td>capacity</td><td>给 1600 sq in、可扩展到更大、挂肉空间。</td><td>1600 square inches</td><td>硬规格可信。</td></tr><tr><td>24-30s</td><td>cta</td><td>Mammoth 三连词和官网。</td><td>mammoth capacity</td><td>名字和卖点绑定。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>方形/竖向素材，镜头从控制面板到烟囱、挂肉、整机 logo，工业感明显；字幕较少。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>容量数字和挂肉画面能吸引 serious smoker；普通家庭用户可能觉得过大或过专业。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>用“容量场景”证明规格，而不是只报 sq in。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要只堆大数字，必须给家庭聚餐/长烤场景。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给兼职视频的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>让用户直观看到 11002B 能一次处理多少食材。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>开场：This is what 1068 sq in looks like。</li><li>展示上/中/下层同时放肉。</li><li>一句解释 dual-wall insulation 如何稳温。</li><li>结尾给 28lb hopper 和 Wi-Fi 长烤。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>空炉开门</li><li>逐层摆满食材</li><li>关门冒烟</li><li>控制器稳定温度</li><li>开门成品满架</li><li>整机+CTA</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>足量鸡翅/排骨/香肠</li><li>11002B 架层</li><li>温度屏幕</li><li>字幕规格卡</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>30 秒</li><li>容量数字用大字</li><li>每个规格必须有实拍画面</li><li>少用抽象形容词</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>测试“1068 sq in 家庭聚会版” vs “28lb hopper overnight brisket版”。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-1469710734638331">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Ninja Kitchen / The Cooking Nurse</h3>
+                  <p>强 UGC 食谱片：从“等别人点炉”痛点开场，到腌鸡、颗粒、App 控制、成品和家人试吃。11002B 可借它做“不会烤也能出结果”的生活化脚本。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">中优先级</span>
+                  <span class="badge alt">邻近品类/UGC食物结果</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1469710734638331/keyframes/frame_001.jpg" src="by_ad/1469710734638331/video.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 63s</span>
+                    <span>存活 18 天</span>
+                    <span>Hook 生活痛点 POV</span>
+                    <span>CTA Amazon / profile link</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1469710734638331" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1469710734638331/video.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.amazon.com/Ninja-OG951-Bluetooth-Technology-Thermometers/dp/B0GRBVV4TZ?maas=maas_adg_B6F2BFEF59FAA9126BAD21FEFAA57DA0_afap_abs&amp;ref_=aa_maas&amp;tag=maas&amp;fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExYmZpdW8wZzRmSFZSdGRsVHNydGMGYXBwX2lkDzU0MTYzOTQ5Mzg4OTAyNQABHuq2fzLB2lESY2ZbDd-NxmnSzLRIyY2j8y2vD94LfO3bsnrnlgS6w_mBrkQk_aem_ig6KBq2vU6jmfJR_yoPe0w" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>强 UGC 食谱片：从“等别人点炉”痛点开场，到腌鸡、颗粒、App 控制、成品和家人试吃。11002B 可借它做“不会烤也能出结果”的生活化脚本。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地音轨 whisper 转写可用；食材/调料词略有误差，关键结构清楚。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它没有把 grill 当机器卖，而是卖“我终于可以自己做一顿 smoky chicken”。口播和画面一步步推进，App 控制成为生活自由的一部分，而不是孤立功能。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>0-3 秒屏幕字 POV：“你厌倦等别人点 grill”，直接击中家庭使用权/便利痛点；人脸出现让广告像 creator 内容。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>痛点 -&gt; 食谱准备 -&gt; pellet/设备/App -&gt; 15-20 分钟烤制 -&gt; 酱汁/香味 -&gt; 邻居/家人反应 -&gt; 自己掌控 grill。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>痛点反转：不再等别人开炉。</li><li>步骤教学：食谱过程提高停留。</li><li>App 便利：温度控制不是参数，而是“我能自己做”。</li><li>家庭结果：孩子/伴侣吃到成品。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>creator partner 软种草，无价格，靠场景和结果导向。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><div class="keyframe-strip"><img src="by_ad/1469710734638331/contact_sheet.jpg" alt="keyframe contact sheet" /></div></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0-8s</td><td>partial</td><td></td><td>提出不用再等别人点 grill 的场景，并开始做 smoky jerk chicken。</td><td></td></tr><tr><td>8-25s</td><td>clear</td><td></td><td>讲调料、腌制两三小时。</td><td></td></tr><tr><td>25-39s</td><td>clear</td><td></td><td>加入 Ninja woodfire pellets，并用 App 连接设备、调温。</td><td></td></tr><tr><td>39-51s</td><td>clear</td><td></td><td>高温烤 15-20 分钟，刷酱并让酱汁烤进去。</td><td></td></tr><tr><td>51-63s</td><td>clear</td><td></td><td>称味道很香，自己不必再等别人开炉。</td><td></td></tr></tbody></table></div>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0-6s</td><td>hook</td><td>POV 痛点+成品鸡肉。</td><td>waiting on someone</td><td>把便利性人格化。</td></tr><tr><td>6-24s</td><td>setup</td><td>调味、腌制、准备食材。</td><td>jerk chicken</td><td>食谱流程拉住兴趣。</td></tr><tr><td>24-40s</td><td>mechanism</td><td>展示 pellets、App 连接和高温烤制。</td><td>use my phone</td><td>智能控制嵌入烹饪过程。</td></tr><tr><td>40-55s</td><td>result</td><td>刷酱、香味、邻居注意。</td><td>smells amazing</td><td>结果感强。</td></tr><tr><td>55-63s</td><td>social proof</td><td>孩子/家人试吃，收束“不再等人”。</td><td>don’t have to wait</td><td>情绪闭环。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>人脸、调料、颗粒包、手机 App、烤制、刷酱、试吃交替，画面刷新密度最高。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>食谱进程天然带完播；产品露出较晚但不突兀。对 11002B 可把长烤菜谱压缩成“设定后离开”。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>用家庭痛点/食谱流程承载智能控制。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要让产品露出太少；11002B 客单高，需要更清楚展示整机和关键部件。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给兼职视频的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>把 11002B 的 Wi-Fi 和探针讲成“新手也能完成长烤”的能力。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>开头 POV 痛点：Still waiting for someone to babysit the smoker?</li><li>展示调味和上架。</li><li>设置 App 目标温度/探针。</li><li>中途离开做别的事。</li><li>回来切开成品，全家试吃。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>creator 对镜头讲痛点</li><li>食材调味</li><li>探针插入肉</li><li>App 设置温度</li><li>离开炉子/手机提示</li><li>开盖成品</li><li>家人试吃</li><li>CTA</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>creator家庭场景</li><li>11002B 实机</li><li>App 操作</li><li>食材与成品</li><li>试吃人物</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>45-60 秒</li><li>食谱步骤保留节奏</li><li>字幕用 POV/步骤标题</li><li>产品镜头不少于 6 秒</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>测试“新手家庭 cook” vs “pitmaster 专业评测”两种 creator。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-1220930826548666">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>FireBoard</h3>
+                  <p>几乎无口播，用屏幕字解释 Pellet Drive：connectivity、App alerts、mounting options、upgrade your grill。适合借给 11002B 拍 Wi-Fi 价值解释。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">中优先级</span>
+                  <span class="badge alt">邻近/智能控制</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1220930826548666/keyframes/frame_001.jpg" src="by_ad/1220930826548666/video.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 32s</span>
+                    <span>存活 74 天</span>
+                    <span>Hook 产品动画 + App证据</span>
+                    <span>CTA Learn More</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1220930826548666" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1220930826548666/video.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.fireboard.com/pellet2/?fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExYmZpdW8wZzRmSFZSdGRsVHNydGMGYXBwX2lkDzU0MTYzOTQ5Mzg4OTAyNQABHvVVgWA5iAML5J1ITRlEPHqVUUCf0dKy3Rfr4lymIZo67dcHrEhLhnbuW6YI_aem_36rBEM1Nc-hv5XmsOvNkoQ" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>几乎无口播，用屏幕字解释 Pellet Drive：connectivity、App alerts、mounting options、upgrade your grill。适合借给 11002B 拍 Wi-Fi 价值解释。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地转写仅音乐/空白音频；分析基于关键帧屏幕字和广告卡片文案。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>visual-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它把抽象的 connectivity 变成 App 通知、探针、安装位这些具体证据。11002B 的 Wi-Fi 不应只写在标题里，而应展示“手机上看到温度曲线/收到提醒/不用开盖”。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>首帧就是 FireBoard Pellet Drive + 控制器屏幕，目标用户一眼知道是升级控制器；红白品牌色醒目。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>产品名/温控屏 -&gt; connectivity/probes -&gt; App alerts -&gt; mounting options -&gt; upgrade your grill。它没有卖食物结果，而是卖控制能力。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>机制教育：把 Wi-Fi/通知/安装拆成屏幕字。</li><li>升级框架：不是换整机，是让旧 grill 更聪明。</li><li>UI 证据：App 图表和通知增加可信度。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>教育型 Learn More，适合高意向技术用户。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><div class="keyframe-strip"><img src="by_ad/1220930826548666/contact_sheet.jpg" alt="keyframe contact sheet" /></div></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>No spoken audio; screen text/keyframes only.</p>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0-5s</td><td>hook</td><td>产品名与控制器温度屏。</td><td>No spoken audio</td><td>技术用户识别快。</td></tr><tr><td>5-12s</td><td>mechanism</td><td>connectivity、探针线、App alerts。</td><td>No spoken audio</td><td>解释智能价值。</td></tr><tr><td>12-24s</td><td>installation</td><td>安装位置和升级 grill。</td><td>No spoken audio</td><td>降低安装焦虑。</td></tr><tr><td>24-32s</td><td>cta</td><td>产品图收尾。</td><td>No spoken audio</td><td>导向 Learn More。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>图文卡片式剪辑，红色斜线框突出安装位置；几乎每 4-5 秒一张功能卡。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>懂温控的人会被 App alerts 留住；普通用户缺少“烤出来更好吃/更省心”的生活结果。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>用手机 UI 和提醒卡片解释智能控制。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要完全技术向，要补上长烤省心和食物结果。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给兼职视频的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>让用户明白 11002B 的 Wi-Fi 是“少守炉、少翻车”的价值。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>屏幕字：Set temp. Track probes. Get alerts.</li><li>展示 App 温度曲线或目标温度。</li><li>展示探针插肉和手机提醒。</li><li>结尾回到成品。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>控制器特写</li><li>探针插入</li><li>App 温度画面</li><li>手机提醒 overlay</li><li>人离开炉子</li><li>成品开盖</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>App 真实画面</li><li>探针/控制器</li><li>手机通知 mock 或实拍</li><li>成品食物</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>20-25 秒</li><li>每张功能卡 3-4 秒</li><li>红/绿提醒色但不喧宾夺主</li><li>无口播也能读懂</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>测试“App alert saves your brisket”问题钩子。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-26332933129742996">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Bear Mountain BBQ</h3>
+                  <p>99 秒剧情广告，用“刚用完第一袋 pellets”的场景，把 pellets 从耗材变成 pitmaster 身份升级。11002B 可借“身份升级”和口味差异，但时长要大幅压缩。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">中优先级</span>
+                  <span class="badge alt">邻近/风味证明</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/26332933129742996/keyframes/frame_001.jpg" src="by_ad/26332933129742996/video.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 99s</span>
+                    <span>存活 29 天</span>
+                    <span>Hook 喜剧剧情 + 口味升级</span>
+                    <span>CTA Learn More</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=26332933129742996" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/26332933129742996/video.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://bearmountainbbq.com/pages/why-bear-mountain?fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExYmZpdW8wZzRmSFZSdGRsVHNydGMGYXBwX2lkDzU0MTYzOTQ5Mzg4OTAyNQABHrrG_vW-CzPSZzDRQyc4AbRFLKFfyYns8slbVSMPGkU5dc5yxwYCuUd3ELnr_aem_Icw7NxHSSq5-WPvGmnCncw" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>99 秒剧情广告，用“刚用完第一袋 pellets”的场景，把 pellets 从耗材变成 pitmaster 身份升级。11002B 可借“身份升级”和口味差异，但时长要大幅压缩。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地音轨 whisper 转写清楚；关键帧显示人物对话、smoke spirit、烤肉与品牌尾卡。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它把“换 pellets”这种低参与动作包装成身份升级仪式。对 11002B，可把购买升级讲成“从 babysitting grill 到 smart backyard cook”的身份转变，配合 20-year/upgrade offer 更自然。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>0-3 秒 POV 文字和倒 pellets，立刻设定“第一袋用完”的具体时刻；随后 smoke spirit 出现形成喜剧反差。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>耗材用完 -&gt; 神秘角色出现 -&gt; 认证为 backyard pit master -&gt; 否定普通 pellets -&gt; 升级到 Bear Mountain -&gt; 试吃证明差异 -&gt; 品牌尾卡。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>剧情钩子：角色出现制造好奇。</li><li>身份升级：从新手到 pit master。</li><li>产品差异：无 fillers/binders、competition quality smoke/flavor。</li><li>试吃 proof：吃到差异。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>渠道/就近购买型 Learn More；不是价格促销。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><div class="keyframe-strip"><img src="by_ad/26332933129742996/contact_sheet.jpg" alt="keyframe contact sheet" /></div></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0-16s</td><td>clear</td><td></td><td>用户用完第一袋 pellets，神秘角色出现并说明他已成为 backyard pit master。</td><td></td></tr><tr><td>16-37s</td><td>clear</td><td></td><td>角色祝贺后阻止他继续用普通 pellets。</td><td></td></tr><tr><td>37-58s</td><td>clear</td><td></td><td>指出 pit master 不应使用随 smoker 附带的普通 pellets，需要升级。</td><td></td></tr><tr><td>58-78s</td><td>clear</td><td></td><td>推荐 Bear Mountain，强调无 fillers/binders 和更好的 smoke/flavor。</td><td></td></tr><tr><td>78-99s</td><td>clear</td><td></td><td>试吃后承认能尝出差异，并以幽默语气收尾。</td><td></td></tr></tbody></table></div>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0-10s</td><td>hook</td><td>第一袋 pellets 用完，烟雾角色出现。</td><td>first bag</td><td>把普通场景变成剧情。</td></tr><tr><td>10-32s</td><td>identity</td><td>角色认证他成为 backyard pit master。</td><td>pit master</td><td>建立身份奖励。</td></tr><tr><td>32-55s</td><td>problem</td><td>否定“pellets are pellets”的低差异认知。</td><td>pellets are pellets</td><td>打开差异解释空间。</td></tr><tr><td>55-78s</td><td>mechanism</td><td>提出升级 pellets，无 fillers/binders，强调 smoke/flavor。</td><td>smoke and flavor</td><td>给产品理由。</td></tr><tr><td>78-99s</td><td>proof/cta</td><td>试吃认可，品牌尾卡。</td><td>taste the difference</td><td>用结果闭环。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>短剧式，人物对话镜头密集，字幕承担大量理解；中后段才给产品袋和食物。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>剧情能拉长观看，但 99 秒对冷流量偏长；若前 10 秒没有喜剧兴趣会掉。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>用“你已经不是新手了，该升级装备了”的身份框架。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要拍 99 秒剧情；11002B 应压成 25-35 秒。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给兼职视频的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>把 11002B 购买动机从“买机器”变成“升级我的 backyard cooking 身份”。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-3s：POV：Still babysitting your smoker?</li><li>角色 A 累到守炉，角色 B 用手机看温度。</li><li>展示 Wi-Fi/探针/料仓。</li><li>一句身份升级：Cook smarter, not harder。</li><li>成品试吃。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>守炉疲惫人物</li><li>手机温度提醒</li><li>11002B 冒烟</li><li>料仓/探针</li><li>朋友惊讶试吃</li><li>品牌+CTA</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>两位演员</li><li>11002B 实机</li><li>手机 App</li><li>食物成品</li><li>字幕/尾卡</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>25-35 秒</li><li>喜剧节奏快</li><li>字幕必须完整</li><li>品牌露出前置到 8 秒内</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>测试“身份升级剧情”对比“评测讲解”在 CTR 与 ATC 的表现。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.video-card'));
+    const panels = Array.from(document.querySelectorAll('.detail-workspace'));
+    const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
+
+    function activatePanel(targetId) {
+      cards.forEach(card => card.classList.toggle('is-active', card.dataset.target === targetId));
+      panels.forEach(panel => panel.classList.toggle('is-active', panel.id === targetId));
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => activatePanel(card.dataset.target));
+    });
+
+    panels.forEach(panel => {
+      const tabs = Array.from(panel.querySelectorAll('.tab'));
+      const tabPanels = Array.from(panel.querySelectorAll('.tab-panel'));
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(x => x.classList.toggle('is-active', x === tab));
+          tabPanels.forEach(tp => tp.classList.toggle('is-active', tp.dataset.tabPanel === tab.dataset.tab));
+        });
+      });
+    });
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.toggle('is-active', c === chip));
+        const value = chip.dataset.filter;
+        cards.forEach(card => {
+          const visible = value === 'all' || card.dataset.priority === value || card.dataset.fit === value;
+          card.style.display = visible ? 'grid' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
